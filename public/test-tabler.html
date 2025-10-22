@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тест Tabler</title>
+    
+    <!-- Tabler CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler-flags.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler-payments.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler-vendors.min.css">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="theme-light">
+    <div class="page">
+        <!-- Sidebar -->
+        <aside class="navbar navbar-vertical navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <!-- Logo -->
+                <div class="navbar-brand">
+                    <a href="#" class="navbar-brand-image">
+                        <h2 class="text-white">Админ панель</h2>
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <div class="navbar-nav">
+                    <div class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                                <i class="bi bi-house-door"></i>
+                            </span>
+                            <span class="nav-link-title">Дашборд</span>
+                        </a>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                                <i class="bi bi-file-text"></i>
+                            </span>
+                            <span class="nav-link-title">Посты для публикации</span>
+                        </a>
+                    </div>
+                    
+                    <div class="nav-item">
+                        <a href="#" class="nav-link">
+                            <span class="nav-link-icon d-md-none d-lg-inline-block">
+                                <i class="bi bi-file-earmark-text"></i>
+                            </span>
+                            <span class="nav-link-title">Обработанные AI статьи</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="page-wrapper">
+            <!-- Header -->
+            <header class="navbar navbar-expand-md navbar-light d-print-none">
+                <div class="container-xl">
+                    <div class="navbar-nav flex-row order-md-last">
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown">
+                                <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=Test&background=206bc4&color=fff)"></span>
+                                <div class="d-none d-xl-block ps-2">
+                                    <div>Test User</div>
+                                    <div class="mt-1 small text-muted">test@example.com</div>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                <a href="#" class="dropdown-item">Выйти</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="navbar-nav">
+                        <div class="nav-item">
+                            <h1 class="page-title">Тест Tabler</h1>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-body">
+                <div class="container-xl">
+                    <!-- Test Cards -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Тестовая карточка</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>Это тестовая карточка для проверки стилей Tabler.</p>
+                                    <button class="btn btn-primary">Кнопка</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Алерт</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="alert alert-success" role="alert">
+                                        <h4 class="alert-title">Успех!</h4>
+                                        <div class="text-muted">Tabler работает корректно.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Таблица</h3>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-vcenter card-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Название</th>
+                                                <th>Значение</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Tabler CSS</td>
+                                                <td><span class="badge bg-green">Загружен</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Bootstrap JS</td>
+                                                <td><span class="badge bg-green">Загружен</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test Buttons -->
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h3 class="card-title">Тест кнопок</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="btn-list">
+                                <button class="btn btn-primary">Primary</button>
+                                <button class="btn btn-secondary">Secondary</button>
+                                <button class="btn btn-success">Success</button>
+                                <button class="btn btn-danger">Danger</button>
+                                <button class="btn btn-warning">Warning</button>
+                                <button class="btn btn-info">Info</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Test Modal -->
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h3 class="card-title">Тест модального окна</h3>
+                        </div>
+                        <div class="card-body">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#testModal">
+                                Открыть модальное окно
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tabler JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/js/tabler.min.js"></script>
+
+    <!-- Test Modal -->
+    <div class="modal modal-blur fade" id="testModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Тестовое модальное окно</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Это тестовое модальное окно для проверки работы Bootstrap и Tabler.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

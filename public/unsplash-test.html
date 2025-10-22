@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsplash API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007cba;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005a87;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        .image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .error {
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .success {
+            color: #2e7d32;
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Unsplash Image Search API Test</h1>
+    
+    <div class="container">
+        <h2>Search for Images</h2>
+        <input type="text" id="keywords" placeholder="Enter keywords (e.g., nature, technology, city)" value="nature">
+        <button onclick="searchImages()">Search</button>
+    </div>
+
+    <div id="result" class="result" style="display: none;">
+        <h3>Search Result</h3>
+        <div id="resultContent"></div>
+    </div>
+
+    <script>
+        async function searchImages() {
+            const keywords = document.getElementById('keywords').value.trim();
+            const resultDiv = document.getElementById('result');
+            const resultContent = document.getElementById('resultContent');
+            
+            if (!keywords) {
+                resultContent.innerHTML = '<div class="error">Please enter keywords to search</div>';
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                resultContent.innerHTML = '<div>Searching...</div>';
+                resultDiv.style.display = 'block';
+
+                const response = await fetch(`/api/unsplash-search?keywords=${encodeURIComponent(keywords)}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const image = data.data;
+                    resultContent.innerHTML = `
+                        <div class="success">Image found successfully!</div>
+                        <div>
+                            <strong>Image ID:</strong> ${image.id}<br>
+                            <strong>Author:</strong> <a href="${image.author_link}" target="_blank">${image.author}</a><br>
+                            <strong>Description:</strong> ${image.alt || 'No description available'}<br>
+                            <strong>Unsplash Link:</strong> <a href="${image.link}" target="_blank">View on Unsplash</a>
+                        </div>
+                        <div>
+                            <h4>Regular Size (1080px):</h4>
+                            <img src="${image.url}" alt="${image.alt}" class="image">
+                        </div>
+                        <div>
+                            <h4>Thumbnail (200px):</h4>
+                            <img src="${image.thumb}" alt="${image.alt}" class="image">
+                        </div>
+                        <div>
+                            <h4>Small Size (400px):</h4>
+                            <img src="${image.small}" alt="${image.alt}" class="image">
+                        </div>
+                        <div>
+                            <h4>Full Size:</h4>
+                            <img src="${image.full}" alt="${image.alt}" class="image">
+                        </div>
+                    `;
+                } else {
+                    resultContent.innerHTML = `<div class="error">Error: ${data.message || 'Unknown error'}</div>`;
+                }
+            } catch (error) {
+                resultContent.innerHTML = `<div class="error">Network error: ${error.message}</div>`;
+            }
+        }
+
+        // Allow Enter key to trigger search
+        document.getElementById('keywords').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchImages();
+            }
+        });
+    </script>
+</body>
+</html>

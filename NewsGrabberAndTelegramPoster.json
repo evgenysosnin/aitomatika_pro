@@ -1,0 +1,764 @@
+{
+  "name": "NewsGrabberAndTelegramPoster",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -640
+      ],
+      "id": "32419ceb-a37e-4802-89d7-fecf27dae68d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "table": {
+          "__rl": true,
+          "value": "target_tg_channels",
+          "mode": "list",
+          "cachedResultName": "target_tg_channels"
+        },
+        "where": {
+          "values": [
+            {
+              "column": "is_active",
+              "value": "1"
+            },
+            {
+              "column": "deleted_at",
+              "condition": "IS NULL"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        288,
+        -640
+      ],
+      "id": "d354d005-0ec9-4a60-8ac8-87fb27e78a57",
+      "name": "Get TG CHANNELS1",
+      "credentials": {
+        "mySql": {
+          "id": "aEFtvc2SAPsFgBJu",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "table": {
+          "__rl": true,
+          "value": "content_sources",
+          "mode": "list",
+          "cachedResultName": "content_sources"
+        },
+        "returnAll": true,
+        "where": {
+          "values": [
+            {
+              "column": "target_tg_channel_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "column": "is_active",
+              "value": "1"
+            },
+            {
+              "column": "deleted_at",
+              "condition": "IS NULL"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        576,
+        -640
+      ],
+      "id": "756075a9-f793-4af0-b96e-43e20d07de80",
+      "name": "Get CONTENT SOURCES1",
+      "executeOnce": false,
+      "alwaysOutputData": false,
+      "credentials": {
+        "mySql": {
+          "id": "aEFtvc2SAPsFgBJu",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "rss",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "c4504844-50f5-406f-86d1-da5c205dc1a8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "rss"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7e726696-c229-4f1e-acd6-2fe3ada0b1c9",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "web",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "web"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bad65bd0-1afb-44dd-add3-a503f83a7edf",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "file",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "file"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3454f441-8331-411c-aabd-f5500681a713",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "gsheet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "gsheet"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        832,
+        -672
+      ],
+      "id": "b81dd41c-46f6-45bc-a825-3829e49a641b",
+      "name": "Switch by CONTENT TYPE1"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.link }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        -688
+      ],
+      "id": "6165204d-9147-41c0-9877-200cbefe6ed0",
+      "name": "RSS Read1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COUNT(*) as PROC_ARTS_COUNT FROM processed_articles WHERE link = '{{ $json.link }}'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        1424,
+        -688
+      ],
+      "id": "de0afda4-581a-44a6-ba74-319c8617c60f",
+      "name": "Check — if article has been processed",
+      "credentials": {
+        "mySql": {
+          "id": "aEFtvc2SAPsFgBJu",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5f1aca93-3204-4468-a8a3-c1308e161774",
+              "leftValue": "={{ $json.PROC_ARTS_COUNT }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        -688
+      ],
+      "id": "ed32ee09-b5cf-4049-aeef-8f6ec25ddf82",
+      "name": "If ARTICLE hasn't been processed2"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO processed_articles (title, link, launch_id, content_source_id)\nVALUES (\n  '{{ $('RSS Read1').item.json.title.replace(/'/g, \"\\\\'\") }}',\n  '{{ $('RSS Read1').item.json.link.replace(/'/g, \"\\\\'\") }}',\n  {{ $('Create new LAUNCH1').item.json.launch_id }},\n  {{ $('Get CONTENT SOURCES1').item.json.id }}\n);\nSELECT LAST_INSERT_ID() as processed_article_id;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        1968,
+        -704
+      ],
+      "id": "287a5696-8914-4bef-b751-ae6895ea2f72",
+      "name": "Save ARTICLE PROCESSED record1",
+      "credentials": {
+        "mySql": {
+          "id": "aEFtvc2SAPsFgBJu",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO launches (state) VALUES ('start');\nSELECT LAST_INSERT_ID() as launch_id;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        16,
+        -640
+      ],
+      "id": "3b82dafb-6e50-47da-adfc-117e5d54ef5b",
+      "name": "Create new LAUNCH1",
+      "credentials": {
+        "mySql": {
+          "id": "aEFtvc2SAPsFgBJu",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Ты — журналист.\nСделай краткий пересказ новости (4-5 предложений, суммарно пересказ и заголовк не более 950 символов) и переведи на русский.\nПересказ выполни в теплом эмоционально дружественном тоне.\nДобавь 2 - 3 эмодзи в пересказ, если это будет к месту.\nЗаголовок сохрани в title_rus параметре, пересказ в restroring_rus.\nТак же создай список (разделение запятой) ключевых слов для поиска соответствующих изображений в фотобанке (5 штук).\nКлючевые слова должны быть на английском языке и идти в порядке от более общего к более интересного для людей. Сохрани список в виде строки в параметре photo_keywords.\nСоздай список из 3 - 4 ключевых хеш-тегов для статьи. Список должен выглядеть как строка, где каждый хештег имеет значек \"#\" и они разделены пробелом между собой. Хештеги должны быть на русском языке, если это только не названия компаний и брендов. Сохрани его в параметре hashtags.\nОпредели, про какой бренд идет речь в статье, сохрание его название в параметре brand.\nПроизведи оценку - на сколько сильно полученный пересказ является рекламной статьей, сделай по шкале от 0 до 10, где 0 -- полностью не рекламная статья, 10 - точно рекламная статья.\nСохрании оценку в параметре adv_eval.\n\nЗаголовок: {{ $('RSS Read1').item.json.title }}\nСодержание: {{ $('RSS Read1').item.json.contentSnippet }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        2208,
+        -704
+      ],
+      "id": "b877893f-cf32-492d-8f59-37b3d8da7699",
+      "name": "OpenAI RUSSIAN interpret1",
+      "credentials": {
+        "openAiApi": {
+          "id": "Le9UrQlvOrIKeaJG",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node — Get one random image from Unsplash and prepare for Telegram post\n\nconst query = $('OpenAI RUSSIAN interpret1').item.json.message.content.photo_keywords;\nconst UNSPLASH_ACCESS_KEY = 'OwwXcjVbhHsyEzb9QxSQ38jOA00VCdyNSf05EORPDhM';\n\n// Запрашиваем одно случайное изображение по теме\nconst url = `https://api.unsplash.com/photos/random?query=${encodeURIComponent(query)}&count=1`;\n\nconst response = await this.helpers.httpRequest({\n  method: 'GET',\n  url,\n  headers: {\n    'Authorization': `Client-ID ${UNSPLASH_ACCESS_KEY}`,\n  },\n  json: true,\n});\n\nconst img = Array.isArray(response) ? response[0] : response;\n\n// Генерируем UUID для сессии публикации\nconst uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {\n  const r = Math.random() * 16 | 0;\n  const v = c == 'x' ? r : (r & 0x3 | 0x8);\n  return v.toString(16);\n});\n\n// Передаем все данные из предыдущей ноды + добавляем данные изображения и UUID\nconst openaiData = $('OpenAI RUSSIAN interpret1').item.json;\nreturn [\n  {\n    json: {\n      message: openaiData.message || {},
+      finish_reason: openaiData.finish_reason || '',\n      photo: img.urls.regular, // ссылка на изображение\n      caption: `📸 Фото от ${img.user.name}\\n🔗 ${img.links.html}`,\n      uuid: uuid, // UUID для сессии публикации\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2592,
+        -704
+      ],
+      "id": "75cc50bc-eea3-46ff-a563-d6d50644d37a",
+      "name": "Get Image from Unsplash"
+    },
+    {
+      "parameters": {
+        "content": "тут заменить абсолютный путь",
+        "height": 80,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2848,
+        -800
+      ],
+      "id": "273de8b6-6ecb-41b1-8a4e-6a2e1e0d31e7",
+      "name": "Sticky Note",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "table": {
+          "__rl": true,
+          "value": "posts_after_openai",
+          "mode": "list",
+          "cachedResultName": "posts_after_openai"
+        },
+        "dataMode": "defineBelow",
+        "valuesToSend": {
+          "values": [
+            {
+              "column": "role",
+              "value": "={{ $json.message.role }}"
+            },
+            {
+              "column": "content",
+              "value": "={{ $json.message.content.restroring_rus }}"
+            },
+            {
+              "column": "finish_reason",
+              "value": "={{ $json.finish_reason }}"
+            },
+            {
+              "column": "title",
+              "value": "={{ $json.message.content.title_rus }}"
+            },
+            {
+              "column": "launch_id",
+              "value": "={{ $('Create new LAUNCH1').item.json.launch_id }}"
+            },
+            {
+              "column": "photo_keywords",
+              "value": "={{ $json.message.content.photo_keywords }}"
+            },
+            {
+              "column": "image_url",
+              "value": "={{ $json.photo }}"
+            },
+            {
+              "column": "brand",
+              "value": "={{ $json.message.content.brand }}"
+            },
+            {
+              "column": "adv_eval",
+              "value": "={{ $json.message.content.adv_eval }}"
+            },
+            {
+              "column": "hashtags",
+              "value": "={{ $json.message.content.hashtags }}"
+            },
+            {
+              "column": "processed_article_id",
+              "value": "={{ $('Save ARTICLE PROCESSED record1').item.json.processed_article_id }}"
+            },
+            {
+              "column": "immediate_posting_session_uuid",
+              "value": "={{ $json.uuid }}"
+            },
+            {
+              "column": "content_source_id",
+              "value": "={{ $('Get CONTENT SOURCES1').item.json.id }}"
+            },
+            {
+              "column": "target_tg_channel_id",
+              "value": "={{ $('Get CONTENT SOURCES1').item.json.target_tg_channel_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        3120,
+        -704
+      ],
+      "id": "fbfc5a61-8a13-4a5a-b5cb-c29c0af7f032",
+      "name": "Save ARTICLE1",
+      "credentials": {
+        "mySql": {
+          "id": "aEFtvc2SAPsFgBJu",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b9f49e8e-e617-45ec-abf6-30a9c32cc56b",
+              "leftValue": "={{ $('Get TG CHANNELS1').item.json.preview_is_active }}",
+              "rightValue": "1",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3392,
+        -704
+      ],
+      "id": "9c1f6ec6-ce01-478b-b90b-d1a3e5569dfd",
+      "name": "If it need to be posted to PREVIEW CHANNEL1"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Get TG CHANNELS1').item.json.preview_channel_id }}",
+        "file": "={{ $json.photo }}",
+        "additionalFields": {
+          "caption": "=<b>{{ $json.message.content.title_rus }}.</b>\n\n{{ $json.message.content.restroring_rus }}\n\nПодпишитесь на <a href=\"{{ $('Get TG CHANNELS1').item.json.link }}\">{{ $('Get TG CHANNELS1').item.json.name }}</a> ❤️\n\n{{ $json.message.content.hashtags }}",
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3664,
+        -720
+      ],
+      "id": "3eafa294-37eb-4452-a368-cd09dbe7bc42",
+      "name": "Send PHOTO to PREVIEW CHANNEL1",
+      "webhookId": "2c5b314f-21ca-404f-bdec-ab42b7cd9db5",
+      "credentials": {
+        "telegramApi": {
+          "id": "38mwCNtz5U5VarYI",
+          "name": "Telegram account — TechNewsInform"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Get TG CHANNELS1').item.json.preview_channel_id }}",
+        "text": "=⚙️ <b>Техническое описание</b>\n\nБренд: {{ $json.message.content.brand }}\nВероятность рекламной статьи: {{ $json.message.content.adv_eval }}\nВыделенные ключевые слова: {{ $json.message.content.photo_keywords }}\nХештеги: {{ $json.message.content.hashtags }}\nСсылка на изображение: {{ $json.photo }}\nИсточник: {{ $('RSS Read1').item.json.link }}\nВремя публикации оригинала: {{ $('RSS Read1').item.json.pubDate }}\n\nЦелевой канал: <a href=\"{{ $('Get TG CHANNELS1').item.json.link }}\">{{ $('Get TG CHANNELS1').item.json.name }}</a>\nСсылка для мгновенной публикации: http://127.0.0.1:8000/api/immediate-posting/{{ $json.uuid }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3904,
+        -720
+      ],
+      "id": "b0a255b6-9f6e-4a06-bbd7-ab408436c7ff",
+      "name": "Send TECHINFO to PREVIEW CHANNEL1",
+      "webhookId": "9281bae0-21bb-489f-8fa5-a3cc1a2edb27",
+      "credentials": {
+        "telegramApi": {
+          "id": "38mwCNtz5U5VarYI",
+          "name": "Telegram account — TechNewsInform"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/api/generate-immediate-posting-uuid",
+        "options": {
+          "timeout": 10000,
+          "retry": {
+            "enabled": true,
+            "maxAttempts": 3
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2848,
+        -704
+      ],
+      "id": "8f9791e1-cac9-4963-b316-cdbd8202263d",
+      "name": "Get POSTING SESSION UUID1"
+    },
+    {
+      "parameters": {
+        "content": "тут заменить абсолютный путь",
+        "height": 80,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3904,
+        -816
+      ],
+      "id": "2247c4d6-a157-4c56-8cf4-9dc66b230ba8",
+      "name": "Sticky Note1",
+      "disabled": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Create new LAUNCH1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get TG CHANNELS1": {
+      "main": [
+        [
+          {
+            "node": "Get CONTENT SOURCES1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get CONTENT SOURCES1": {
+      "main": [
+        [
+          {
+            "node": "Switch by CONTENT TYPE1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch by CONTENT TYPE1": {
+      "main": [
+        [
+          {
+            "node": "RSS Read1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read1": {
+      "main": [
+        [
+          {
+            "node": "Check — if article has been processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check — if article has been processed": {
+      "main": [
+        [
+          {
+            "node": "If ARTICLE hasn't been processed2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If ARTICLE hasn't been processed2": {
+      "main": [
+        [
+          {
+            "node": "Save ARTICLE PROCESSED record1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create new LAUNCH1": {
+      "main": [
+        [
+          {
+            "node": "Get TG CHANNELS1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save ARTICLE PROCESSED record1": {
+      "main": [
+        [
+          {
+            "node": "OpenAI RUSSIAN interpret1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI RUSSIAN interpret1": {
+      "main": [
+        [
+          {
+            "node": "Get Image from Unsplash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Image from Unsplash": {
+      "main": [
+        [
+          {
+            "node": "Save ARTICLE1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If it need to be posted to PREVIEW CHANNEL1": {
+      "main": [
+        [
+          {
+            "node": "Send PHOTO to PREVIEW CHANNEL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send PHOTO to PREVIEW CHANNEL1": {
+      "main": [
+        [
+          {
+            "node": "Send TECHINFO to PREVIEW CHANNEL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save ARTICLE1": {
+      "main": [
+        [
+          {
+            "node": "If it need to be posted to PREVIEW CHANNEL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "95f46773-9c87-49d4-9a56-3959ea89f370",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "872ef08e206df587616d94e60f2758bba214f5d43c9e4d92f8024f5c7f7e3ec0"
+  },
+  "id": "YfbORmsk34XUpbIh",
+  "tags": []
+}

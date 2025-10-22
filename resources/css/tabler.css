@@ -1,0 +1,59 @@
+/* Tabler Admin Styles */
+@import url('https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta.20/dist/css/tabler.min.css');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta.20/dist/css/tabler-flags.min.css');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta.20/dist/css/tabler-payments.min.css');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta.20/dist/css/tabler-vendors.min.css');
+
+/* Custom overrides for better integration */
+.navbar-brand-image h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Ensure proper spacing */
+.card {
+    margin-bottom: 1rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Button improvements */
+.btn-list {
+    display: flex;
+    gap: 0.25rem;
+}
+
+/* Modal improvements */
+.modal-content {
+    border-radius: 0.5rem;
+}
+
+/* Empty state improvements */
+.empty {
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 1rem;
+}
+
+.empty-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.empty-subtitle {
+    color: #6c757d;
+    margin-bottom: 0;
+}

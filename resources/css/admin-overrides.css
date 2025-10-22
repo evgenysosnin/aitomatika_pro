@@ -1,0 +1,355 @@
+/* Tabler Admin Customizations */
+/* Custom styles for better integration and UX */
+
+/* Full width layout improvements */
+.page-body {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.container-fluid {
+    max-width: none;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Card improvements for full width */
+.card {
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Table improvements for full width */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+}
+
+/* Sidebar navigation improvements */
+.navbar-nav .nav-item .nav-link {
+    text-align: left !important;
+    justify-content: flex-start !important;
+}
+
+.navbar-nav .nav-item .nav-link .nav-link-title {
+    text-align: left !important;
+}
+
+.navbar-nav .nav-item .nav-link .nav-link-icon {
+    margin-right: 0.5rem !important;
+}
+
+/* Dark navbar fixes */
+.navbar-dark {
+    background-color: #1f2937 !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.navbar-dark .navbar-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.navbar-dark .navbar-brand .text-white {
+    color: #ffffff !important;
+}
+
+/* Navbar improvements */
+.navbar-brand-image h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff !important;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: #1f2937 !important;
+}
+
+.page-title.text-dark {
+    color: #1f2937 !important;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.table-vcenter td,
+.table-vcenter th {
+    vertical-align: middle;
+}
+
+/* Button improvements */
+.btn-list {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.btn-list .btn {
+    padding: 0.375rem;
+    border-radius: 0.375rem;
+    transition: all 0.15s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+}
+
+.btn-list .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal improvements */
+.modal-content {
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Empty state improvements */
+.empty {
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 1rem;
+}
+
+.empty-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.empty-subtitle {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+/* Form improvements */
+.form-control:focus {
+    border-color: #206bc4;
+    box-shadow: 0 0 0 3px rgba(32, 107, 196, 0.1);
+}
+
+/* Alert improvements */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Avatar improvements */
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* Badge improvements */
+.badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    color: #ffffff !important;
+}
+
+/* Badge color variants with white text */
+.bg-primary {
+    background-color: #206bc4 !important;
+    color: #ffffff !important;
+}
+
+.bg-secondary {
+    background-color: #6c757d !important;
+    color: #ffffff !important;
+}
+
+.bg-success {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+}
+
+.bg-danger {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+.bg-warning {
+    background-color: #ffc107 !important;
+    color: #ffffff !important;
+}
+
+.bg-info {
+    background-color: #17a2b8 !important;
+    color: #ffffff !important;
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+    color: #212529 !important;
+}
+
+.bg-dark {
+    background-color: #343a40 !important;
+    color: #ffffff !important;
+}
+
+/* Custom spacing utilities */
+.mb-6 {
+    margin-bottom: 1.5rem;
+}
+
+.mt-6 {
+    margin-top: 1.5rem;
+}
+
+.py-6 {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+.px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+/* User dropdown positioning fix */
+.navbar-nav .nav-item.dropdown .dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    margin-top: 0.125rem !important;
+    transform: none !important;
+    z-index: 1050 !important;
+    min-width: 200px;
+}
+
+/* Ensure dropdown appears below the user info */
+.navbar-nav .nav-item.dropdown {
+    position: relative !important;
+}
+
+.navbar-nav .nav-item.dropdown .dropdown-menu.show {
+    display: block !important;
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    margin-top: 0.125rem !important;
+    z-index: 1050 !important;
+}
+
+/* Fix for navbar container overflow */
+.navbar-nav {
+    overflow: visible !important;
+}
+
+.navbar {
+    overflow: visible !important;
+}
+
+/* Tabler Pagination improvements */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 1rem 0;
+    list-style: none;
+}
+
+.pagination .page-item {
+    list-style: none;
+}
+
+.pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    color: #6c757d;
+    text-decoration: none;
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 0.375rem;
+    transition: all 0.15s ease-in-out;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.pagination .page-link:hover {
+    color: #206bc4;
+    background-color: #f8f9fa;
+    border-color: #206bc4;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pagination .page-item.active .page-link {
+    color: #fff;
+    background-color: #206bc4;
+    border-color: #206bc4;
+    box-shadow: 0 2px 4px rgba(32, 107, 196, 0.3);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #adb5bd;
+    background-color: #f8f9fa;
+    border-color: #e9ecef;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.pagination .page-link .icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Responsive pagination */
+@media (max-width: 576px) {
+    .pagination {
+        gap: 0.125rem;
+    }
+    
+    .pagination .page-link {
+        min-width: 2rem;
+        height: 2rem;
+        padding: 0.375rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .pagination .page-link .icon {
+        width: 0.875rem;
+        height: 0.875rem;
+    }
+}
+
+/* Card footer improvements */
+.card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    padding: 1rem 1.5rem;
+}
